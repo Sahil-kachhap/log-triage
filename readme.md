@@ -1,6 +1,10 @@
 # LogTriage
 API error log analysis & root-cause dashboard.
 
+
+https://github.com/user-attachments/assets/357a1c05-41f6-4e8e-acd9-2acf12f96769
+
+
 <img width="1507" height="867" alt="image" src="https://github.com/user-attachments/assets/0a2cb39c-b299-4edc-90ad-40aadae02f07" />
 
 
