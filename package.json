@@ -1,0 +1,22 @@
+{
+  "name": "log_triage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API error log analysis & root-cause dashboard",
+  "main": "api/server.js",
+  "scripts": {
+    "generate": "node scripts/generate_logs.js",
+    "ingest": "node scripts/ingest.js",
+    "api": "node api/server.js --truncate"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "csv-parse": "^7.0.2",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "pg": "^8.23.0"
+  }
+}
