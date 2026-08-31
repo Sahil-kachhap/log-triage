@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* Tailwind v4 reads design tokens straight from CSS variables here instead
+   of a tailwind.config.js file. Each --color-* / --font-* entry below
+   auto-generates the matching utility classes (e.g. --color-ink produces
+   bg-ink, text-ink, border-ink, etc.) */
+@theme {
+  --color-ink: #0b0d11;
+  --color-surface: #14171c;
+  --color-line: #23262e;
+  --color-paper: #edebe6;
+  --color-fog: #878c97;
+  --color-alarm: #f2555c;
+  --color-signal: #f0a83b;
+  --color-calm: #33d3a0;
+
+  --font-sans: "IBM Plex Sans", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-ink text-paper font-sans text-sm;
+  }
+}
+
+/* Recharts renders its own SVG/text nodes outside the React tree Tailwind
+   scans, so its axis ticks, grid lines, and tooltip wrapper need plain CSS
+   rather than utility classes. */
+.recharts-cartesian-axis-tick-value {
+  fill: #878c97;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+}
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #23262e;
+}
+
+.recharts-tooltip-wrapper {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+}
