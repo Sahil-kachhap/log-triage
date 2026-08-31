@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: logtriage-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: logtriage
+      POSTGRES_PASSWORD: logtriage
+      POSTGRES_DB: logtriage
+    ports:
+      - "5432:5432"
+    volumes:
+      - logtriage_pgdata:/var/lib/postgresql/data
+      # Auto-runs on first container start only (Postgres image behavior).
+      # If you change schema.sql later, apply it manually with psql instead
+      # of relying on this (see README).
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+
+volumes:
+  logtriage_pgdata:
